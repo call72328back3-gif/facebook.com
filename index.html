@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Security Scan</title>
+
+<style>
+body{
+    background:black;
+    color:#00ff00;
+    font-family: monospace;
+    padding:20px;
+}
+.red{
+    color:red;
+    font-size:32px;
+    font-weight:bold;
+    text-align:center;
+}
+.line{ margin:6px 0; }
+.progress{
+    color:#00ff00;
+}
+#final{
+    display:none;
+    text-align:center;
+    margin-top:40px;
+}
+#final h1{
+    color:red;
+    font-size:48px;
+    animation: blink 1s infinite;
+}
+@keyframes blink{
+    50%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="red">⚠ SYSTEM SECURITY SCAN ⚠</div>
+<br>
+
+<div class="line">Initializing scan...</div>
+<div class="line">Victim : <b>Rohit</b></div>
+<div class="line">------------------------------------</div>
+
+<div id="log"></div>
+
+<div id="final">
+    <h1>HACKED</h1>
+    <p style="color:red;font-size:20px;">Access Granted</p>
+</div>
+
+<script>
+const scans = [
+  "Scanning Private Data",
+  "Analyzing Social Accounts",
+  "Checking Media Files",
+  "Decrypting Security Layers",
+  "Bypassing Firewall",
+  "Finalizing Access"
+];
+
+let log = document.getElementById("log");
+let scanIndex = 0;
+let percent = 1;
+
+function runScan(){
+    if(scanIndex >= scans.length){
+        document.getElementById("final").style.display = "block";
+        return;
+    }
+
+    let line = document.createElement("div");
+    line.className = "line";
+    log.appendChild(line);
+
+    percent = 1;
+    let interval = setInterval(()=>{
+        line.innerHTML = scans[scanIndex] + " : " + percent + "%";
+        percent++;
+        if(percent > 100){
+            clearInterval(interval);
+            scanIndex++;
+            setTimeout(runScan, 500);
+        }
+    }, 75); // total ≈ 45 sec
+}
+
+runScan();
+</script>
+
+</body>
+</html>
